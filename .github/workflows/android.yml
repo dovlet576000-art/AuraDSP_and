@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: android-actions/setup-android@v3
+        with:
+          packages: ''   # не ставим устаревший пакет 'tools' (его больше нет в репозитории SDK)
 
       - run: npm ci
       - run: npm run check          # автопроверки DSP, логики и Android-моста
