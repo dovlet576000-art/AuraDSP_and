@@ -1,0 +1,44 @@
+{
+  "name": "aura-dsp-android",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:dsp": "node --experimental-strip-types scripts/dsp-check.mjs",
+    "check:logic": "node --experimental-strip-types scripts/logic-check.mjs",
+    "check:meta": "node --experimental-strip-types scripts/metadata-check.mjs",
+    "check:graph": "node scripts/graph-check.mjs",
+    "check": "npm run check:dsp && npm run check:meta && npm run check:logic && npm run check:graph && npm run check:features && npm run check:stage7 && npm run check:enhancer && npm run check:autoeq && npm run check:android",
+    "check:features": "node --experimental-strip-types scripts/features-check.mjs",
+    "check:enhancer": "node --experimental-strip-types scripts/enhancer-check.mjs",
+    "check:stage7": "node --experimental-strip-types scripts/stage7-check.mjs",
+    "check:autoeq": "node --experimental-strip-types scripts/autoeq-check.mjs",
+    "check:android": "node --experimental-strip-types scripts/android-check.mjs",
+    "build:android": "npm run build && npx cap sync android",
+    "assets": "capacitor-assets generate --android --assetPath assets"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "clsx": "^2.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwind-merge": "^2.5.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^7.6.11",
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.45",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.3"
+  }
+}
